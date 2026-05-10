@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder: family celebrating with the graduate">
+  <defs>
+    <linearGradient id="bg2" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff4d8"/>
+      <stop offset="100%" stop-color="#ffd0c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <g transform="translate(0,360)">
+    <ellipse cx="400" cy="160" rx="380" ry="60" fill="#fff" opacity="0.6"/>
+  </g>
+
+  <!-- confetti background -->
+  <g opacity="0.9">
+    <rect x="60" y="80" width="10" height="16" fill="#cc0000" transform="rotate(20 65 88)"/>
+    <rect x="710" y="60" width="10" height="16" fill="#0e0d0e" transform="rotate(-30 715 68)"/>
+    <rect x="120" y="200" width="10" height="16" fill="#ff5b5b" transform="rotate(40 125 208)"/>
+    <rect x="640" y="220" width="10" height="16" fill="#cc0000" transform="rotate(-15 645 228)"/>
+    <rect x="380" y="40" width="10" height="16" fill="#0e0d0e" transform="rotate(50 385 48)"/>
+  </g>
+
+  <!-- family members -->
+  <g transform="translate(140,200)">
+    <!-- parent 1 -->
+    <ellipse cx="60" cy="200" rx="60" ry="20" fill="#0e0d0e" opacity="0.15"/>
+    <path d="M20 200 L100 200 L110 90 L10 90 Z" fill="#cc0000"/>
+    <circle cx="60" cy="60" r="28" fill="#fbd6b0"/>
+    <path d="M32 50 q28 -36 56 0 q-6 -14 -14 -16 q-14 8 -32 6 z" fill="#2a1f17"/>
+    <circle cx="50" cy="62" r="2" fill="#0e0d0e"/>
+    <circle cx="70" cy="62" r="2" fill="#0e0d0e"/>
+    <path d="M52 74 Q60 80 68 74" stroke="#0e0d0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- graduate (center) -->
+  <g transform="translate(340,170)">
+    <ellipse cx="60" cy="240" rx="80" ry="22" fill="#0e0d0e" opacity="0.18"/>
+    <path d="M0 80 L120 80 L140 240 L-20 240 Z" fill="#0e0d0e"/>
+    <path d="M30 80 L90 80 L100 130 L60 152 L20 130 Z" fill="#cc0000"/>
+    <circle cx="60" cy="50" r="28" fill="#fbd6b0"/>
+    <path d="M32 38 q28 -32 56 0 q-2 -16 -12 -18 q-16 10 -34 6 z" fill="#231a14"/>
+    <circle cx="50" cy="50" r="2" fill="#0e0d0e"/>
+    <circle cx="70" cy="50" r="2" fill="#0e0d0e"/>
+    <path d="M52 62 Q60 68 68 62" stroke="#0e0d0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g transform="translate(20,4)">
+      <rect x="0" y="14" width="80" height="6" fill="#0e0d0e"/>
+      <polygon points="-4,16 40,0 84,16 40,32" fill="#0e0d0e"/>
+      <line x1="40" y1="14" x2="78" y2="14" stroke="#cc0000" stroke-width="2"/>
+      <circle cx="78" cy="20" r="5" fill="#cc0000"/>
+    </g>
+  </g>
+
+  <!-- parent 2 / sibling -->
+  <g transform="translate(560,210)">
+    <ellipse cx="60" cy="200" rx="60" ry="20" fill="#0e0d0e" opacity="0.15"/>
+    <path d="M20 200 L100 200 L108 90 L12 90 Z" fill="#0e0d0e"/>
+    <circle cx="60" cy="60" r="26" fill="#f5c39c"/>
+    <path d="M32 48 q28 -34 56 0 q-2 -14 -10 -16 q-14 6 -30 4 z" fill="#3a2418"/>
+    <circle cx="50" cy="60" r="2" fill="#0e0d0e"/>
+    <circle cx="70" cy="60" r="2" fill="#0e0d0e"/>
+    <path d="M52 70 Q60 76 68 70" stroke="#0e0d0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <g opacity="0.7">
+    <rect x="20" y="540" width="240" height="40" rx="20" fill="#fff8ef" stroke="#cc0000" stroke-width="2"/>
+    <text x="36" y="566" font-family="Quicksand, system-ui, sans-serif" font-size="14" font-weight="700" fill="#cc0000">PLACEHOLDER · family celebration</text>
+  </g>
+</svg>
