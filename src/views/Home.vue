@@ -1,6 +1,6 @@
 <template>
   <div class="home">
-    <Confetti :count="100" />
+    <Confetti :count="confettiCount" />
 
     <div class="bg-glow" aria-hidden="true">
       <div class="blob blob-a"></div>
@@ -90,6 +90,26 @@
       </div>
     </section>
 
+    <section class="photos-section">
+      <h2 class="section-title centered">
+        <span class="dot"></span>
+        Snapshots from the Pack
+        <span class="dot"></span>
+      </h2>
+      <div class="photo-grid">
+        <PhotoCard
+          v-for="(p, i) in photos"
+          :key="p.title"
+          :src="p.src"
+          :title="p.title"
+          :alt="p.alt"
+          :caption="p.caption"
+          :style="{ animationDelay: i * 0.12 + 's' }"
+          class="photo-rise"
+        />
+      </div>
+    </section>
+
     <section class="timeline-section">
       <h2 class="section-title centered">
         <span class="dot"></span>
@@ -145,16 +165,40 @@ import Confetti from '@/components/Confetti.vue';
 import GradCap from '@/components/GradCap.vue';
 import DnaHelix from '@/components/DnaHelix.vue';
 import Heartbeat from '@/components/Heartbeat.vue';
+import PhotoCard from '@/components/PhotoCard.vue';
+
+const PHOTO_BASE = process.env.BASE_URL + 'photos/';
 
 const GRAD_DATE = new Date('2026-05-09T10:00:00-04:00');
 
 export default {
   name: 'Home',
-  components: { Confetti, GradCap, DnaHelix, Heartbeat },
+  components: { Confetti, GradCap, DnaHelix, Heartbeat, PhotoCard },
   data() {
     return {
       now: new Date(),
       tick: null,
+      confettiCount: typeof window !== 'undefined' && window.innerWidth < 600 ? 45 : 100,
+      photos: [
+        {
+          src: PHOTO_BASE + 'belltower.jpg',
+          title: 'BELLTOWER DAY',
+          alt: 'Avery in red graduation gown at the NC State Belltower',
+          caption: 'Cap, gown, and the most iconic backdrop on campus.'
+        },
+        {
+          src: PHOTO_BASE + 'senior-design.jpg',
+          title: 'SENIOR DESIGN',
+          alt: 'Avery showing off her senior design biomedical device',
+          caption: 'Pumps, tubing, microcontroller — the prototype that actually worked.'
+        },
+        {
+          src: PHOTO_BASE + 'engineering.jpg',
+          title: 'ENGINEERING IN ACTION',
+          alt: 'Avery with a biomedical engineering project',
+          caption: 'Where curiosity meets cleverly placed wires.'
+        }
+      ],
       stats: [
         { label: 'Years at NC State', target: 4, display: 0, suffix: '' },
         { label: 'BME Courses Conquered', target: 42, display: 0, suffix: '+' },
@@ -566,6 +610,25 @@ export default {
   justify-content: center;
 }
 
+.photos-section {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 100px auto 0;
+  padding: 0 28px;
+}
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+.photo-rise {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: rise 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
 .timeline-section {
   position: relative;
   z-index: 2;
@@ -679,12 +742,82 @@ export default {
   font-style: italic;
 }
 
-@media (max-width: 760px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero-cap { max-width: 240px; }
-  .bme { grid-template-columns: 1fr; }
+@media (max-width: 900px) {
+  .hero { padding: 44px 20px 28px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero-cap { max-width: 220px; order: -1; }
+  .bme { grid-template-columns: 1fr; gap: 28px; padding: 0 20px; margin-top: 60px; }
   .bme-art { height: 280px; }
+  .photos-section,
+  .timeline-section { padding: 0 20px; margin-top: 70px; }
+  .stats { padding: 0 20px; gap: 12px; }
+  .note { padding: 0 20px; margin-top: 70px; }
   .quote-mark { font-size: 70px; left: 16px; top: -12px; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 32px 16px 20px; }
+  .wolf-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+  }
+  .kicker { font-size: 24px; }
+  .name { font-size: clamp(40px, 14vw, 64px); letter-spacing: 0; }
+  .degree { font-size: 16px; gap: 8px; }
+  .bme-badge { font-size: 14px; padding: 3px 10px; }
+  .year { font-size: 12px; letter-spacing: 4px; }
+  .big-year { font-size: 18px; }
+  .cta-row { gap: 10px; }
+  .cta { padding: 12px 20px; font-size: 15px; width: 100%; }
+  .status-pill { font-size: 13px; padding: 8px 14px; width: 100%; text-align: center; }
+  .hero-cap { max-width: 180px; }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 40px;
+    padding: 0 16px;
+  }
+  .stat { padding: 16px 10px; border-radius: 14px; }
+  .stat-num { font-size: 28px; }
+  .stat-label { font-size: 11px; }
+
+  .section-title { font-size: 22px; gap: 10px; }
+  .dot { width: 10px; height: 10px; }
+
+  .bme { padding: 0 16px; margin-top: 50px; }
+  .bme-text p { font-size: 15px; }
+  .bme-art { height: 220px; }
+  .chips li { font-size: 12px; padding: 6px 10px; }
+
+  .photos-section,
+  .timeline-section { padding: 0 16px; margin-top: 56px; }
+  .photo-grid { grid-template-columns: 1fr; gap: 16px; }
+  .timeline { grid-template-columns: 1fr; gap: 12px; }
+
+  .note { padding: 0 16px; margin-top: 56px; }
+  .note-card { padding: 30px 22px 22px; border-radius: 18px; }
+  .note-body { font-size: 16px; }
+  .note-sig { font-size: 18px; }
+
+  .blob { filter: blur(50px); opacity: 0.35; }
+  .blob-a { width: 280px; height: 280px; }
+  .blob-b { width: 220px; height: 220px; }
+  .blob-c { width: 240px; height: 240px; }
+
+  .foot { margin-top: 56px; padding: 22px 16px; }
+  .foot-line { font-size: 11px; letter-spacing: 2px; gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 </style>
 
