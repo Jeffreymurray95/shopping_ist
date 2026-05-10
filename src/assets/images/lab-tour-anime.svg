@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder: animated biomedical engineering lab tour">
+  <defs>
+    <linearGradient id="bgLab" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f7f4ee"/>
+      <stop offset="100%" stop-color="#e6dccd"/>
+    </linearGradient>
+    <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#cba87f"/>
+      <rect width="38" height="38" x="1" y="1" fill="#bb976c"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgLab)"/>
+  <!-- floor -->
+  <rect y="430" width="800" height="170" fill="url(#tile)"/>
+
+  <!-- back wall with windows -->
+  <g>
+    <rect x="40" y="60" width="200" height="120" fill="#cfe7ff" stroke="#0e0d0e" stroke-width="3"/>
+    <line x1="140" y1="60" x2="140" y2="180" stroke="#0e0d0e" stroke-width="3"/>
+    <rect x="560" y="60" width="200" height="120" fill="#cfe7ff" stroke="#0e0d0e" stroke-width="3"/>
+    <line x1="660" y1="60" x2="660" y2="180" stroke="#0e0d0e" stroke-width="3"/>
+  </g>
+
+  <!-- bench -->
+  <rect x="40" y="320" width="720" height="120" fill="#fff8ef" stroke="#0e0d0e" stroke-width="3"/>
+  <line x1="40" y1="340" x2="760" y2="340" stroke="#0e0d0e" stroke-width="2"/>
+
+  <!-- microscope -->
+  <g transform="translate(110,200)">
+    <rect x="0" y="80" width="80" height="40" fill="#0e0d0e"/>
+    <rect x="20" y="20" width="20" height="60" fill="#0e0d0e"/>
+    <rect x="14" y="0" width="32" height="22" fill="#cc0000"/>
+    <circle cx="30" cy="100" r="8" fill="#fff"/>
+  </g>
+
+  <!-- test tube rack -->
+  <g transform="translate(260,250)">
+    <rect width="120" height="20" fill="#0e0d0e"/>
+    <g>
+      <rect x="10" y="-60" width="14" height="60" fill="#fff" stroke="#0e0d0e" stroke-width="2"/>
+      <rect x="10" y="-30" width="14" height="30" fill="#cc0000"/>
+      <rect x="40" y="-60" width="14" height="60" fill="#fff" stroke="#0e0d0e" stroke-width="2"/>
+      <rect x="40" y="-20" width="14" height="20" fill="#facc15"/>
+      <rect x="70" y="-60" width="14" height="60" fill="#fff" stroke="#0e0d0e" stroke-width="2"/>
+      <rect x="70" y="-40" width="14" height="40" fill="#22c55e"/>
+      <rect x="100" y="-60" width="14" height="60" fill="#fff" stroke="#0e0d0e" stroke-width="2"/>
+      <rect x="100" y="-25" width="14" height="25" fill="#7a0202"/>
+    </g>
+  </g>
+
+  <!-- ECG monitor -->
+  <g transform="translate(440,180)">
+    <rect width="180" height="120" rx="8" fill="#0e0d0e"/>
+    <rect x="6" y="6" width="168" height="100" fill="#0a160a"/>
+    <polyline points="10,60 40,60 50,30 60,90 70,40 100,60 130,60 140,30 150,90 160,40 174,60" fill="none" stroke="#22c55e" stroke-width="2"/>
+    <rect x="0" y="120" width="180" height="14" fill="#222"/>
+  </g>
+
+  <!-- character (back of lab coat) -->
+  <g transform="translate(620,300)">
+    <rect width="60" height="120" fill="#fff" stroke="#0e0d0e" stroke-width="2"/>
+    <rect width="60" height="20" fill="#cc0000"/>
+    <circle cx="30" cy="-20" r="22" fill="#fbd6b0"/>
+    <path d="M8 -28 q22 -28 44 0 q-2 -14 -10 -16 q-12 8 -28 4 z" fill="#231a14"/>
+  </g>
+
+  <!-- caution sign -->
+  <g transform="translate(700,80)">
+    <polygon points="0,0 60,0 30,52" fill="#facc15" stroke="#0e0d0e" stroke-width="2"/>
+    <text x="30" y="38" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" fill="#0e0d0e">!</text>
+  </g>
+
+  <g opacity="0.7">
+    <rect x="20" y="540" width="220" height="40" rx="20" fill="#fff8ef" stroke="#cc0000" stroke-width="2"/>
+    <text x="36" y="566" font-family="Quicksand, system-ui, sans-serif" font-size="14" font-weight="700" fill="#cc0000">PLACEHOLDER · lab tour</text>
+  </g>
+</svg>
